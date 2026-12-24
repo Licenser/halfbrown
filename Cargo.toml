@@ -18,7 +18,10 @@ criterion = "0.5"
 
 [features]
 default = []
+# fxhash: use rustc-hash's FxHasher as the DefaultHashBuilder (see src/lib.rs)
 fxhash = ["rustc-hash"]
+# arraybackend: keep the vector backend's entries in an inline, fixed-capacity
+# arrayvec::ArrayVec instead of a heap-allocated Vec (see src/vecmap.rs and the README)
 arraybackend = ["arrayvec"]
 
 [[bench]]

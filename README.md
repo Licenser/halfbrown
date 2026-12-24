@@ -24,6 +24,19 @@ vector for not having to hash strings on lookup or inserts.
 
 For more then 32 elements it upgrades the map to aq hashbrown base map to account for longer itteration times.
 
+## Cargo features
+
+- `arraybackend`: stores the vector backend's entries in a fixed-capacity
+  [arrayvec](https://docs.rs/arrayvec) `ArrayVec<(K, V), N>` instead of a heap-allocated
+  `Vec`, where `N` is the map's vector limit (32 for the default `HashMap` alias). The
+  key-value pairs live inline in the map, so the vector backend carries no growable
+  heap buffer.
+- `fxhash`: uses `rustc-hash`'s `FxHasher` as the crate's `DefaultHashBuilder`.
+- `serde`: brings in [serde](https://docs.rs/serde) and implements `Serialize` /
+  `Deserialize` for the maps.
+
+None of these features are enabled by default.
+
 ## License
 
 halfbrown itself is licensed under either of
